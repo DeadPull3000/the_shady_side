@@ -321,3 +321,8 @@ path.leaflet-interactive:focus {
     font-weight: 600;
     color: #111;
 }
+
+/* Grayscale Map Tiles to match light aesthetic without API keys */
+.leaflet-tile-pane {
+    filter: grayscale(100%) opacity(40%);
+}
