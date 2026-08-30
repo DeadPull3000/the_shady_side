@@ -2,10 +2,9 @@
 const map = L.map('map', { zoomControl: false }).setView([33.4484, -112.0740], 14);
 L.control.zoom({ position: 'topright' }).addTo(map);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: 'abcd',
-    maxZoom: 20
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+    maxZoom: 16
 }).addTo(map);
 
 // State variables
@@ -311,7 +310,7 @@ const updateMetrics = (idPrefix, props) => {
 // Fetch and Render Heatmap
 const loadHeatmap = async () => {
     try {
-        const response = await fetch('http://localhost:8000/api/heatmap');
+        const response = await fetch('/api/heatmap');
         if (!response.ok) throw new Error('Failed to fetch heatmap');
         
         const data = await response.json();
